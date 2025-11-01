@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Impuestos para Freelancers</title>
+    <!-- CSS PRIMERO -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <h1 class="text-center mb-4">💼 Calculadora de Impuestos Freelancer</h1>
+                <p class="text-muted text-center">¿Cuánto realmente ganas después de impuestos?</p>
+                
+                <div class="card shadow">
+                    <div class="card-body">
+                        <form id="taxForm">
+                            <div class="mb-3">
+                                <label for="pais" class="form-label">País:</label>
+                                <select class="form-select" id="pais">
+                                    <option value="30">Argentina (aprox. 30%)</option>
+                                    <option value="25">México (aprox. 25%)</option>
+                                    <option value="19">Colombia (aprox. 19%)</option>
+                                    <option value="30">España (aprox. 30%)</option>
+                                    <option value="30">Chile (aprox. 30%)</option>
+                                    <option value="0">Otro (personalizar %)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="ingresosBrutos" class="form-label">Ingresos Brutos Mensuales:</label>
+                                <input type="number" class="form-control" id="ingresosBrutos" placeholder="Ej: 1000" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="porcentajeImpuestos" class="form-label">Porcentaje de Impuestos (%):</label>
+                                <input type="number" class="form-control" id="porcentajeImpuestos" value="30" required>
+                                <div class="form-text">Se ajusta automáticamente según el país, o personalízalo manualmente.</div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary w-100">Calcular</button>
+                        </form>
+
+                        <div id="resultado" class="mt-4" style="display: none;">
+                            <h5 class="border-bottom pb-2">Tu Resultado:</h5>
+                            <p><strong>Ingresos Brutos:</strong> <span id="resultadoBruto"></span></p>
+                            <p><strong>Estimado de Impuestos:</strong> <span id="resultadoImpuestos"></span></p>
+                            <p><strong>Ingreso Neto Estimado:</strong> <span id="resultadoNeto" class="h5 text-success"></span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <p class="text-muted">¿Te sirvió esta herramienta gratuita?</p>
+                    <a href="https://ko-fi.com/tu_usuario_aqui" target="_blank" class="btn btn-outline-success btn-sm">
+                        ☕ Invítame un Café
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript AL FINAL -->
+    <script src="script.js"></script>
+</body>
+</html>
